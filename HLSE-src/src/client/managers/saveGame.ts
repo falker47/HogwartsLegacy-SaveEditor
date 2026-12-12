@@ -101,7 +101,7 @@ class SaveGameManager {
         }
         for (const lockItem of FastTravelLocks) {
             // eslint-disable-next-line no-await-in-loop
-            await AppStateRA.saveGameDB.insertLockItem(lockItem.LockID, 0);
+            await AppStateRA.saveGameDB.insertUpdateLockItem(lockItem.LockID, 0);
             // eslint-disable-next-line no-await-in-loop
             await AppStateRA.saveGameDB.insertUpdateMapItem(lockItem.LockID);
         }
@@ -113,7 +113,7 @@ class SaveGameManager {
         }
         for (const lockItem of TransFigurationLocks) {
             // eslint-disable-next-line no-await-in-loop
-            await AppStateRA.saveGameDB.insertLockItem(lockItem.LockID, 0);
+            await AppStateRA.saveGameDB.insertUpdateLockItem(lockItem.LockID, 0);
         }
     }
 
@@ -123,7 +123,7 @@ class SaveGameManager {
         }
         for (const lockItem of SpellLocks) {
             // eslint-disable-next-line no-await-in-loop
-            await AppStateRA.saveGameDB.insertLockItem(lockItem.LockID, 0);
+            await AppStateRA.saveGameDB.insertUpdateLockItem(lockItem.LockID, 0);
         }
     }
 
@@ -133,7 +133,7 @@ class SaveGameManager {
         }
         for (const lockItem of GearLocks) {
             // eslint-disable-next-line no-await-in-loop
-            await AppStateRA.saveGameDB.insertLockItem(lockItem.LockID, 0);
+            await AppStateRA.saveGameDB.insertUpdateLockItem(lockItem.LockID, 0);
         }
     }
 
@@ -143,7 +143,7 @@ class SaveGameManager {
         }
         for (const lockItem of TraitLocks) {
             // eslint-disable-next-line no-await-in-loop
-            await AppStateRA.saveGameDB.insertLockItem(lockItem.LockID, 0);
+            await AppStateRA.saveGameDB.insertUpdateLockItem(lockItem.LockID, 0);
         }
     }
 

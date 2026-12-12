@@ -556,14 +556,6 @@ export class SaveGameDB {
         }
     }
 
-    async insertLockItem(lockItemID: string, lockState: number): Promise<void> {
-        const db = await this.#gameDB;
-        const lockExists = db.exec('SELECT LockID FROM LocksDynamic WHERE LockID = ?', [lockItemID]);
-        if (lockExists.length === 0) {
-            db.exec('INSERT INTO LocksDynamic (LockID, ELockState) VALUES (?,?)', [lockItemID, lockState]);
-        }
-    }
-
     async insertUpdateLockItem(lockItemID: string, lockState: number): Promise<void> {
         const db = await this.#gameDB;
         const lockExists = db.exec('SELECT LockID FROM LocksDynamic WHERE LockID = ?', [lockItemID]);
