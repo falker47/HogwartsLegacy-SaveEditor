@@ -304,6 +304,27 @@ test('Revelio unlock and lock target only LORE_* CollectionDynamic rows', async 
     );
 });
 
+test('Unlock Abilities also unlocks rows already stored with a non-zero lock state', async t => {
+    const h = await fixture(t);
+    const lists = h.load('resources/lists/index.ts');
+    const cases = [
+        ['unlockSpells', lists.SpellLocks], ['unlockGear', lists.GearLocks], ['unlockTraits', lists.TraitLocks],
+        ['unlockTransfigurationItems', lists.TransFigurationLocks], ['unlockFastTravelPoints', lists.FastTravelLocks]
+    ];
+    const db = new h.SQL.Database(await h.state.saveGameDB.getDBBytes());
+    db.run('CREATE TABLE MapLocationDataDynamic(MapLocationID TEXT PRIMARY KEY, State INTEGER)');
+    for (const [, locks] of cases) db.run('INSERT INTO LocksDynamic VALUES (?, 1)', [locks[0].LockID]);
+    h.state.saveGameDB = new (h.load('resources/saveGameDB.ts').SaveGameDB)(db.export());
+    db.close();
+
+    for (const [method] of cases) await h.manager[method]();
+    const rows = new Map(await h.inspect('SELECT LockID, ELockState FROM LocksDynamic'));
+    for (const [method, locks] of cases) {
+        for (const { LockID } of locks) assert.equal(rows.get(LockID), 0, `${method}: ${LockID}`);
+    }
+    assert.equal(rows.get('other-lock'), 1);
+});
+
 test('UI exposes restored Wand/Revelio actions and guarded progression editing', () => {
     const collections = readFileSync(path.join(__dirname, '../src/client/pages/collectionsPage.vue'), 'utf8');
     const player = parse(readFileSync(path.join(__dirname, '../src/client/pages/playerDetailPage.vue'), 'utf8')).descriptor.template.content;
