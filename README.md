@@ -80,7 +80,7 @@ The following restrictions apply to the current release:
 - **Gear editing is limited to stored backpack Offense and Defense values.** Gear levels, traits, appearance and equipped totals are not supported by this feature.
 - **Older already-decompressed saves** are accepted only when their structure matches a validated layout. Compatibility with every historical save format is not guaranteed.
 
-Version 1.0.7 includes corrections to Gear stat editing, native save conversion and compatibility with recognized older uncompressed saves. An actual in-game Gear edit passed loading, equipping, saving and restarting tests, but that result does not establish universal compatibility or resolve every reported Gear-related issue.
+Version 1.0.8 makes Unlock Abilities also unlock entries that a save already stores as locked. Version 1.0.7 included corrections to Gear stat editing, native save conversion and compatibility with recognized older uncompressed saves. An actual in-game Gear edit passed loading, equipping, saving and restarting tests, but that result does not establish universal compatibility or resolve every reported Gear-related issue.
 
 For the scope of testing and outstanding limitations, see the [release acceptance report](docs/release-candidate-acceptance.md) and [save integrity audit](docs/save-integrity-audit.md).
 
