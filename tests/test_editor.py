@@ -219,3 +219,25 @@ def test_launch_uses_executable_bridge_and_sets_window(session, monkeypatch, bri
     assert base64.b64decode(api.get_file_data()) == (app_dir / "loaded.dat").read_bytes()
     assert api.get_file_name() == "loaded.dat"
     assert status.read_bytes() == b"editing|Editor opened"
+
+
+@pytest.mark.parametrize("video_id, seconds", [
+    ("not-a-video", 10), ("https://evil.example/", 10), (None, 10),
+    ("{video}", -1), ("{video}", 36001), ("{video}", "10"), ("{video}", 1.5), ("{video}", True),
+])
+def test_guide_video_accepts_only_catalog_ids_and_seconds(session, monkeypatch, video_id, seconds):
+    from src.guide_videos import GUIDE_VIDEO_IDS
+    opened = Mock(return_value=True)
+    monkeypatch.setattr("src.editor.webbrowser.open", opened)
+    video_id = video_id.format(video=min(GUIDE_VIDEO_IDS)) if isinstance(video_id, str) else video_id
+    assert session.api.open_guide_video(video_id, seconds) is False
+    opened.assert_not_called()
+
+
+def test_guide_video_opens_youtube_at_the_timestamp(session, monkeypatch):
+    from src.guide_videos import GUIDE_VIDEO_IDS
+    opened = Mock(return_value=True)
+    monkeypatch.setattr("src.editor.webbrowser.open", opened)
+    video = min(GUIDE_VIDEO_IDS)
+    assert session.api.open_guide_video(video, 272) is True
+    opened.assert_called_once_with(f"https://www.youtube.com/watch?v={video}&t=272s")

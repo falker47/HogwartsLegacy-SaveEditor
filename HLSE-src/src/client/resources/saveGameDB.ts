@@ -3,6 +3,7 @@ import sqlJSWasmURL from 'sql.js/dist/sql-wasm.wasm?url';
 import initSqlJs, { Database } from 'sql.js';
 
 import { GearItem, GearStatEdit, LockListItem, LockState, PlayerData, PlayerResource } from '../interfaces';
+import { addCollectibles, CollectibleItem, readCollectibles } from './collectibles';
 import {
     MAX_VANILLA_EXP,
     MAX_VANILLA_TALENT_POINTS,
@@ -413,6 +414,14 @@ export class SaveGameDB {
             throw new Error('No Revelio lore rows were found in this save.');
         }
         db.run("UPDATE CollectionDynamic SET ItemState = 'Obtained' WHERE ItemID GLOB 'LORE_*'");
+    }
+
+    async getCollectibles(): Promise<CollectibleItem[]> {
+        return readCollectibles(await this.#gameDB);
+    }
+
+    async addCollectibles(keys: readonly string[]): Promise<number> {
+        return addCollectibles(await this.#gameDB, keys);
     }
 
     async unlockWandHandles(): Promise<void> {

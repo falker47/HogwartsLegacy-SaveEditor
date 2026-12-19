@@ -1,6 +1,7 @@
 import AppStateRA from '../resources/appState';
 import { GearItem, GearStatEdit, LockState, PlayerData, PlayerResource } from '../interfaces';
 import { FastTravelLocks, TransFigurationLocks, SpellLocks, GearLocks, TraitLocks } from '../resources/lists';
+import type { CollectibleItem } from '../resources/collectibles';
 
 class SaveGameManager {
     async getPlayerResourceInventory(): Promise<PlayerResource[]> {
@@ -236,6 +237,17 @@ class SaveGameManager {
     async unlockRevelioPages(): Promise<void> {
         if (!AppStateRA.saveGameData || !AppStateRA.saveGameDB) { return; }
         await AppStateRA.saveGameDB.unlockRevelioPages();
+    }
+
+    async getCollectibles(): Promise<CollectibleItem[]> {
+        return AppStateRA.saveGameDB ? AppStateRA.saveGameDB.getCollectibles() : [];
+    }
+
+    async addCollectibles(keys: readonly string[]): Promise<number> {
+        if (!AppStateRA.saveGameDB) {
+            throw new Error('Load a save before marking collectibles as found.');
+        }
+        return AppStateRA.saveGameDB.addCollectibles(keys);
     }
 
     async unlockWandHandles(): Promise<void> {

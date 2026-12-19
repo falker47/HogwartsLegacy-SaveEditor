@@ -27,6 +27,7 @@ import GearLocksPage from './pages/gearLocksPage.vue';
 import TraitsLocksPage from './pages/traitsLocksPage.vue';
 import TransfigurationLocksPage from './pages/transfigurationLocksPage.vue';
 import CollectionsPage from './pages/collectionsPage.vue';
+import CollectiblesPage from './pages/collectiblesPage.vue';
 
 const vuetify = createVuetify({
     components,
@@ -50,6 +51,7 @@ const routes = [
     { path: '/traitLocks', component: TraitsLocksPage },
     { path: '/transfigurationLocks', component: TransfigurationLocksPage },
     { path: '/collections', component: CollectionsPage },
+    { path: '/collectibles', component: CollectiblesPage },
     { path: '/experiments', component: ExperimentsPage },
     { path: '/saveFile', component: SaveFilePage }
 ];

@@ -9,8 +9,10 @@ import os
 import subprocess
 import tempfile
 import threading
+import webbrowser
 from pathlib import Path
 from typing import Callable, Optional
+from .guide_videos import GUIDE_VIDEO_IDS
 from .save_paths import require_loose_save_path
 from .save_io import write_new_verified
 
@@ -351,6 +353,17 @@ class EditorApi:
                 return {'success': True, 'warning': warning}
             self._write_status("error", str(e))
             return {"success": False, "error": str(e)}
+
+    def open_guide_video(self, video_id: str, seconds) -> bool:
+        """Open a Legilimens guide video at a timestamp in the default browser.
+
+        Only catalog video ids and a whole number of seconds are accepted; the URL
+        is built here, so the page cannot open arbitrary addresses.
+        """
+        if video_id not in GUIDE_VIDEO_IDS or isinstance(seconds, bool) or not isinstance(seconds, int) \
+                or not 0 <= seconds <= 36000:
+            return False
+        return webbrowser.open(f"https://www.youtube.com/watch?v={video_id}&t={seconds}s")
 
     def close_window(self) -> None:
         """Close the editor window."""
