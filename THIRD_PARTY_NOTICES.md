@@ -44,10 +44,38 @@ The DLL is proprietary third-party software. It is intentionally ignored by Git 
 
 The application prefers locating a compatible copy from the user's installed games. Current v1.0.6 code also offers a hash-pinned third-party fallback URL hosted in the `new-world-tools/go-oodle` GitHub release assets. That hosting location does not make the DLL part of the MIT-licensed codebase or an official distribution channel.
 
-## 4. Hogwarts Legacy and related marks
+## 4. Legilimens collectibles catalog
+
+The editor's Collectibles Finder uses a catalog generated from `collectibles.cpp` of **Legilimens** (`Malin001/Legilimens-Hogwarts-Legacy-cpp`, commit `707cd14c578699d564e9ad7b0748b7532166cd2f`): collectible types, save keys, regions and guide video timestamps. The generated file is `HLSE-src/src/client/resources/collectibles/catalog.ts` and it ships inside `assets/HLSGE.html`. Its license:
+
+```
+MIT License
+
+Copyright (c) 2023 Malin001
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
+
+## 5. Hogwarts Legacy and related marks
 
 Hogwarts Legacy and related names, assets and trademarks belong to their respective owners. This project is unofficial and unaffiliated.
 
-## 5. Dependency licenses
+## 6. Dependency licenses
 
 Python and JavaScript dependencies retain their own upstream licenses. Their presence in dependency manifests does not place them under this repository's MIT license.

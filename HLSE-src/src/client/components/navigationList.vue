@@ -94,6 +94,11 @@
       title: 'Complete Collections',
       path: '/collections',
       icon: 'mdi-book-check'
+    },
+    {
+      title: 'Collectibles Finder',
+      path: '/collectibles',
+      icon: 'mdi-map-search'
     }
   ];
 

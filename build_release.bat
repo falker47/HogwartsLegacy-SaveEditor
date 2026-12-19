@@ -126,7 +126,7 @@ copy /Y "third_party\hlsavetool\HL-02C-realloc-source.patch" "%RELEASE_DIR%\thir
 copy /Y "third_party\hlsavetool\HL-02D-output-capacity.patch" "%RELEASE_DIR%\third_party\hlsavetool\" >nul
 copy /Y "third_party\hlsavetool\build-gcc.ps1" "%RELEASE_DIR%\third_party\hlsavetool\" >nul
 copy /Y "docs\release-candidate-acceptance.md" "%RELEASE_DIR%\ACCEPTANCE.md" >nul
-copy /Y "docs\NEXUS_v1.0.8.md" "%RELEASE_DIR%\RELEASE-NOTES.md" >nul
+copy /Y "docs\NEXUS_v1.0.9.md" "%RELEASE_DIR%\RELEASE-NOTES.md" >nul
 copy /Y "docs\READ-ME-FIRST.txt" "%RELEASE_DIR%\READ-ME-FIRST.txt" >nul
 
 (

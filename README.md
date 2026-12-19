@@ -13,6 +13,7 @@ It combines save discovery, automatic backups, an integrated HLSGE-based editor,
 - **Save management:** Automatically find supported save folders or select one manually. Browse characters and save slots with useful in-game metadata.
 - **Player and resource editing:** Modify supported values, including XP, Talent Points, Galleons and Wiggenweld Potions, with validation for progression-related changes.
 - **Collections:** Edit supported Wand Handle and Revelio Page entries.
+- **Collectibles Finder:** See which of the 699 collectibles your save is missing, open the guide video at the right second, and mark missing Field Guide pages as found.
 - **Gear stats:** Change stored Offense and Defense values for backpack equipment, with checks to prevent unintended changes to other items.
 - **Automatic backups:** Preserve a copy of the selected save before editing and verify reconstructed saves before replacing the original.
 - **Database export:** Export DB1 and DB2 as standalone SQLite files without modifying the original save.
@@ -80,7 +81,7 @@ The following restrictions apply to the current release:
 - **Gear editing is limited to stored backpack Offense and Defense values.** Gear levels, traits, appearance and equipped totals are not supported by this feature.
 - **Older already-decompressed saves** are accepted only when their structure matches a validated layout. Compatibility with every historical save format is not guaranteed.
 
-Version 1.0.8 makes Unlock Abilities also unlock entries that a save already stores as locked. Version 1.0.7 included corrections to Gear stat editing, native save conversion and compatibility with recognized older uncompressed saves. An actual in-game Gear edit passed loading, equipping, saving and restarting tests, but that result does not establish universal compatibility or resolve every reported Gear-related issue.
+Version 1.0.9 adds the Collectibles Finder; its Add button covers Field Guide pages only. Version 1.0.8 made Unlock Abilities also unlock entries that a save already stores as locked. Version 1.0.7 included corrections to Gear stat editing, native save conversion and compatibility with recognized older uncompressed saves. An actual in-game Gear edit passed loading, equipping, saving and restarting tests, but that result does not establish universal compatibility or resolve every reported Gear-related issue.
 
 For the scope of testing and outstanding limitations, see the [release acceptance report](docs/release-candidate-acceptance.md) and [save integrity audit](docs/save-integrity-audit.md).
 

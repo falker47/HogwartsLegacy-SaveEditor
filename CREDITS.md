@@ -27,6 +27,12 @@ The repository vendors the reproducible converter ZIP with a minimal local DB2 t
 
 HLSGE's upstream permissions are separate from this repository's MIT license. No statement in this repository should be read as relicensing the upstream editor. See `THIRD_PARTY_NOTICES.md`.
 
+## Legilimens
+
+- Upstream project: `Malin001/Legilimens-Hogwarts-Legacy-cpp`, by **Malin001**
+- Purpose: the catalog of the 699 collectibles (types, save keys, regions, guide videos) behind the editor's Collectibles Finder
+- License: **MIT, Copyright (c) 2023 Malin001**; full notice in `THIRD_PARTY_NOTICES.md`
+
 ## Libraries
 
 The desktop application also uses:
