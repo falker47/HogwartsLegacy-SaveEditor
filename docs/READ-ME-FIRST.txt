@@ -1,8 +1,9 @@
-HOGWARTS LEGACY SAVE EDITOR 1.0.8
+HOGWARTS LEGACY SAVE EDITOR 1.0.9
 
-1.0.8 fixes Unlock Abilities for entries the save already stores as locked; see RELEASE-NOTES.md.
+1.0.9 adds the Collectibles Finder (Bulk Tools); see RELEASE-NOTES.md.
 Read ACCEPTANCE.md for the 1.0.7 evidence and limits, which still apply.
-Character rename is disabled. Merlin Trials / Butterfly completion is not implemented.
+Character rename is disabled. Merlin Trials / Butterfly completion is not implemented;
+the Collectibles Finder adds Field Guide pages only and lists the other types.
 Gear edits target stored backpack Offense/Defense; one glove edit passed game save/restart/reload.
 The native converter includes HL-02A, HL-02C and HL-02D and has passed local Oodle round trips.
 Only use disposable copies and independent backups. No WGS write-back or cloud synchronization.
